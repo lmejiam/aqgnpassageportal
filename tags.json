@@ -1144,10 +1144,18 @@
           "tagType": "UdtInstance",
           "tags": [
             {
+              "opcItemPath": {
+                "bindType": "parameter",
+                "binding": "[PLC_1]DB{DB},X4.0"
+              },
               "name": "RedLight",
               "tagType": "AtomicTag"
             },
             {
+              "opcItemPath": {
+                "bindType": "parameter",
+                "binding": "[PLC_1]DB{DB},X4.2"
+              },
               "name": "YellowLight",
               "tagType": "AtomicTag"
             },
@@ -1156,6 +1164,14 @@
               "tagType": "AtomicTag"
             },
             {
+              "name": "HighPriority",
+              "tagType": "AtomicTag"
+            },
+            {
+              "opcItemPath": {
+                "bindType": "parameter",
+                "binding": "[PLC_1]DB{DB},X4.1"
+              },
               "name": "GreenLight",
               "tagType": "AtomicTag"
             }
@@ -1189,6 +1205,10 @@
                 {
                   "name": "AirDistributionFault",
                   "tagType": "AtomicTag"
+                },
+                {
+                  "name": "EmergencyPushButtonFault",
+                  "tagType": "AtomicTag"
                 }
               ]
             },
@@ -1201,7 +1221,7 @@
               "tagType": "AtomicTag"
             },
             {
-              "name": "EmergencyButton",
+              "name": "InteriorEmergencyButton",
               "tagType": "AtomicTag"
             },
             {
@@ -1216,6 +1236,10 @@
             {
               "tagGroup": "Default",
               "name": "AirDistribution",
+              "tagType": "AtomicTag"
+            },
+            {
+              "name": "ExteriorEmergencyButton",
               "tagType": "AtomicTag"
             },
             {
@@ -1759,7 +1783,15 @@
               "tagType": "Folder",
               "tags": [
                 {
+                  "name": "LaneControlNotFoundFault",
+                  "tagType": "AtomicTag"
+                },
+                {
                   "name": "HighPressureFault",
+                  "tagType": "AtomicTag"
+                },
+                {
+                  "name": "SafeOP",
                   "tagType": "AtomicTag"
                 },
                 {
@@ -1768,6 +1800,10 @@
                 },
                 {
                   "name": "HighTemperatureFault",
+                  "tagType": "AtomicTag"
+                },
+                {
+                  "name": "VFDNotFoundFault",
                   "tagType": "AtomicTag"
                 },
                 {
@@ -1924,11 +1960,23 @@
                   "tagType": "AtomicTag"
                 },
                 {
+                  "name": "VFDNotFoundFault",
+                  "tagType": "AtomicTag"
+                },
+                {
                   "name": "LidOpenFault",
                   "tagType": "AtomicTag"
                 },
                 {
                   "name": "HighPressureFault",
+                  "tagType": "AtomicTag"
+                },
+                {
+                  "name": "LaneControlNotFoundFault",
+                  "tagType": "AtomicTag"
+                },
+                {
+                  "name": "SafeOP",
                   "tagType": "AtomicTag"
                 },
                 {
@@ -1971,11 +2019,23 @@
                   "tagType": "AtomicTag"
                 },
                 {
+                  "name": "LaneControlNotFoundFault",
+                  "tagType": "AtomicTag"
+                },
+                {
                   "name": "HighTemperatureFault",
                   "tagType": "AtomicTag"
                 },
                 {
                   "name": "HighPressureFault",
+                  "tagType": "AtomicTag"
+                },
+                {
+                  "name": "VFDNotFoundFault",
+                  "tagType": "AtomicTag"
+                },
+                {
+                  "name": "SafeOP",
                   "tagType": "AtomicTag"
                 }
               ]
@@ -2609,6 +2669,24 @@
                   "name": "AirDistributionFault",
                   "tagType": "AtomicTag",
                   "opcServer": "Ignition OPC UA Server"
+                },
+                {
+                  "opcItemPath": {
+                    "bindType": "parameter",
+                    "binding": "[PLC_1]DB{DB},X8.0"
+                  },
+                  "valueSource": "opc",
+                  "dataType": "Boolean",
+                  "alarms": [
+                    {
+                      "mode": "Bit",
+                      "name": "EMERGENCY PUSH BUTTON Fault",
+                      "priority": "Critical"
+                    }
+                  ],
+                  "name": "EmergencyPushButtonFault",
+                  "tagType": "AtomicTag",
+                  "opcServer": "Ignition OPC UA Server"
                 }
               ]
             },
@@ -2625,12 +2703,12 @@
                   "mode": "Bit",
                   "activeCondition": true,
                   "bitOnZero": false,
-                  "name": "Emergency Button Active",
+                  "name": "Interior Emergency Button Active",
                   "label": "",
                   "priority": "Critical"
                 }
               ],
-              "name": "EmergencyButton",
+              "name": "InteriorEmergencyButton",
               "alarmEvalEnabled": true,
               "tagType": "AtomicTag",
               "opcServer": "Ignition OPC UA Server"
@@ -2694,6 +2772,25 @@
             {
               "opcItemPath": {
                 "bindType": "parameter",
+                "binding": "[PLC_1]DB{DB},X0.4"
+              },
+              "valueSource": "opc",
+              "dataType": "Boolean",
+              "alarms": [
+                {
+                  "mode": "Bit",
+                  "bitOnZero": false,
+                  "name": "Exterior Emergency Push Button Active",
+                  "priority": "Critical"
+                }
+              ],
+              "name": "ExteriorEmergencyButton",
+              "tagType": "AtomicTag",
+              "opcServer": "Ignition OPC UA Server"
+            },
+            {
+              "opcItemPath": {
+                "bindType": "parameter",
                 "binding": "[PLC_1]DB{DB},X8.3"
               },
               "valueSource": "opc",
@@ -2713,6 +2810,17 @@
           },
           "tagType": "UdtType",
           "tags": [
+            {
+              "opcItemPath": {
+                "bindType": "parameter",
+                "binding": "[PLC_1]DB{DB},X10.0"
+              },
+              "valueSource": "opc",
+              "dataType": "Boolean",
+              "name": "HighPriority",
+              "tagType": "AtomicTag",
+              "opcServer": "Ignition OPC UA Server"
+            },
             {
               "opcItemPath": {
                 "bindType": "parameter",
@@ -3170,6 +3278,42 @@
                 {
                   "opcItemPath": {
                     "bindType": "parameter",
+                    "binding": "[PLC_1]DB{DB},X26.0"
+                  },
+                  "valueSource": "opc",
+                  "dataType": "Boolean",
+                  "name": "SafeOP",
+                  "tagType": "AtomicTag",
+                  "opcServer": "Ignition OPC UA Server"
+                },
+                {
+                  "opcItemPath": {
+                    "bindType": "parameter",
+                    "binding": "[PLC_1]DB{DB},X27.0"
+                  },
+                  "valueSource": "opc",
+                  "dataType": "Boolean",
+                  "alarms": [
+                    {
+                      "mode": "Bit",
+                      "bitOnZero": false,
+                      "shelvingAllowed": false,
+                      "name": "Lane Control Not Found",
+                      "priority": "Critical",
+                      "ackNotesReqd": false,
+                      "label": {
+                        "bindType": "Expression",
+                        "value": "{TagName} + \" \" + {InstanceName}"
+                      }
+                    }
+                  ],
+                  "name": "LaneControlNotFoundFault",
+                  "tagType": "AtomicTag",
+                  "opcServer": "Ignition OPC UA Server"
+                },
+                {
+                  "opcItemPath": {
+                    "bindType": "parameter",
                     "binding": "[PLC_1]DB{DB},X26.1"
                   },
                   "valueSource": "opc",
@@ -3214,6 +3358,28 @@
                     }
                   ],
                   "name": "LidOpenFault",
+                  "tagType": "AtomicTag",
+                  "opcServer": "Ignition OPC UA Server"
+                },
+                {
+                  "opcItemPath": {
+                    "bindType": "parameter",
+                    "binding": "[PLC_1]DB{DB},X27.1"
+                  },
+                  "valueSource": "opc",
+                  "dataType": "Boolean",
+                  "alarms": [
+                    {
+                      "mode": "Bit",
+                      "name": "VFD Not Found Fault",
+                      "priority": "Critical",
+                      "label": {
+                        "bindType": "Expression",
+                        "value": "{InstanceName}+ \" \" + {Name}"
+                      }
+                    }
+                  ],
+                  "name": "VFDNotFoundFault",
                   "tagType": "AtomicTag",
                   "opcServer": "Ignition OPC UA Server"
                 },
@@ -4643,6 +4809,24 @@
                 {
                   "opcItemPath": {
                     "bindType": "parameter",
+                    "binding": "[PLC_1]DB{DB},X76.5"
+                  },
+                  "valueSource": "opc",
+                  "dataType": "Boolean",
+                  "alarms": [
+                    {
+                      "mode": "Bit",
+                      "name": "Low Pressure After Misting Pump",
+                      "priority": "Critical"
+                    }
+                  ],
+                  "name": "LowPressureAfterPumpFault",
+                  "tagType": "AtomicTag",
+                  "opcServer": "Ignition OPC UA Server"
+                },
+                {
+                  "opcItemPath": {
+                    "bindType": "parameter",
                     "binding": "[PLC_1]DB{DB},X72.3"
                   },
                   "valueSource": "opc",
@@ -4704,6 +4888,24 @@
                     }
                   ],
                   "name": "FlowSensorFault1",
+                  "tagType": "AtomicTag",
+                  "opcServer": "Ignition OPC UA Server"
+                },
+                {
+                  "opcItemPath": {
+                    "bindType": "parameter",
+                    "binding": "[PLC_1]DB{DB},X76.4"
+                  },
+                  "valueSource": "opc",
+                  "dataType": "Boolean",
+                  "alarms": [
+                    {
+                      "mode": "Bit",
+                      "name": "High Pressure After Misting Pump",
+                      "priority": "Critical"
+                    }
+                  ],
+                  "name": "HighPressureAfterPumpFault",
                   "tagType": "AtomicTag",
                   "opcServer": "Ignition OPC UA Server"
                 }
@@ -4908,6 +5110,10 @@
                   "tagType": "AtomicTag"
                 },
                 {
+                  "name": "HighPressureAfterPumpFault",
+                  "tagType": "AtomicTag"
+                },
+                {
                   "name": "FilterHighPressureDifferential",
                   "tagType": "AtomicTag"
                 },
@@ -4917,6 +5123,10 @@
                 },
                 {
                   "name": "FlowSensorFault2",
+                  "tagType": "AtomicTag"
+                },
+                {
+                  "name": "LowPressureAfterPumpFault",
                   "tagType": "AtomicTag"
                 }
               ]
